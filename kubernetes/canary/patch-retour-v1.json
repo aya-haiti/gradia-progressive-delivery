@@ -1,0 +1,4 @@
+[
+  {"op": "replace", "path": "/spec/template/spec/containers/0/image", "value": "salmanechda/progressive-api:v1-55bc0130065bf0fd4b7394c1f26d13060a2cbb09"},
+  {"op": "replace", "path": "/spec/template/spec/containers/0/env/0/value", "value": "0"}
+]

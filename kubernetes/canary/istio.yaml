@@ -1,0 +1,35 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: api-gateway
+  namespace: progressive-delivery
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+        - "*"
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: api-vs
+  namespace: progressive-delivery
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - api-gateway
+  http:
+    - name: primary
+      route:
+        - destination:
+            host: canary-stable
+          weight: 100
+        - destination:
+            host: canary-canary
+          weight: 0

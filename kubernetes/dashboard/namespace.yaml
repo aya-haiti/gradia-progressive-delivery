@@ -1,0 +1,5 @@
+# Namespace séparé, sans injection Istio : le dashboard n'est pas une charge applicative.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: progressive-dashboard

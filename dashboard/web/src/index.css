@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@xyflow/react/dist/style.css';
+
+@font-face { font-family: 'Manrope Titre'; src: url('/Manrope-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+
+@theme {
+  --font-display: 'Manrope Titre', 'Plus Jakarta Sans Variable', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-canvas: #f8fafc;
+  --color-ink: #0f172a;
+  --color-muted: #55637a;
+  --color-line: #e6ebf2;
+  --color-royal: #2563eb;
+  --color-iris: #8b5cf6;
+  --color-iris-ink: #6d3fe0;
+  --color-teal: #14b8a6;
+  --color-ok: #10b981;
+  --color-warn: #f59e0b;
+  --color-bad: #ef4444;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.05), 0 18px 40px -16px rgb(37 99 235 / 0.22);
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { color-scheme: light; }
+  body { @apply bg-canvas font-sans text-ink antialiased; font-size: 14px; line-height: 1.55; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.015em; }
+  button:not(:disabled), [role='button'] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-iris); outline-offset: 2px; }
+  .font-display { font-weight: 800; letter-spacing: -0.02em; }
+  ::selection { background: #ddd6fe; }
+}
+
+@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.particle { offset-rotate: 0deg; animation: travel var(--dur, 650ms) linear both; }
+@keyframes dash { to { stroke-dashoffset: -16; } }
+.edge-live { stroke-dasharray: 3 5; animation: dash 1.2s linear infinite; }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 rgb(16 185 129 / 0.45); } 80%, 100% { box-shadow: 0 0 0 7px rgb(16 185 129 / 0); } }
+.halo { animation: halo 2s ease-out infinite; }
+.scroll-slim { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.react-flow__node { cursor: pointer; }
+.react-flow__attribution { background: transparent !important; opacity: 0.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

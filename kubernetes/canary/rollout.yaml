@@ -1,0 +1,52 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: api-canary
+  namespace: progressive-delivery
+spec:
+  replicas: 2
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app: api-canary
+  template:
+    metadata:
+      labels:
+        app: api-canary
+    spec:
+      containers:
+        - name: api
+          image: salmanechda/progressive-api:v1-55bc0130065bf0fd4b7394c1f26d13060a2cbb09
+          ports:
+            - containerPort: 8000
+          env:
+            - name: FAILURE_RATE
+              value: "0"
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+          readinessProbe:
+            httpGet: { path: /ready, port: 8000 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+  strategy:
+    canary:
+      stableService: canary-stable
+      canaryService: canary-canary
+      trafficRouting:
+        istio:
+          virtualService:
+            name: api-vs
+            routes:
+              - primary
+      steps:
+        - setWeight: 5
+        - pause: {}
+        - setWeight: 20
+        - pause: {}
+        - setWeight: 50
+        - pause: {}

@@ -1,0 +1,54 @@
+{
+  "name": "progressive-delivery-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && esbuild server/index.ts --bundle --platform=node --format=cjs --target=node22 --outfile=dist/server.cjs",
+    "build:static": "vite build --mode static",
+    "preview:static": "vite preview --mode static --port 4180 --strictPort",
+    "start": "node dist/server.cjs",
+    "test": "tsx --test --test-force-exit tests/demo.test.ts tests/live.test.ts",
+    "start:fake": "tsx scripts/start-fake-live.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "js-yaml": "^5.6.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@xyflow/react": "^13.1.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "esbuild": "^0.28.2",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-is": "^19.3.1",
+    "react-router": "^8.5.5",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "zustand": "^5.1.1"
+  }
+}

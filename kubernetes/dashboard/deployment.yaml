@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard
+  namespace: progressive-dashboard
+spec:
+  replicas: 1 # l'historique et la démonstration sont en mémoire
+  selector:
+    matchLabels: { app: dashboard }
+  template:
+    metadata:
+      labels: { app: dashboard }
+    spec:
+      serviceAccountName: dashboard
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: dashboard
+          image: progressive-dashboard
+          ports:
+            - containerPort: 4000
+          env:
+            # Sans ce Secret, le mode « Cluster réel » reste en lecture seule.
+            - name: DASHBOARD_TOKEN
+              valueFrom:
+                secretKeyRef: { name: dashboard-token, key: token, optional: true }
+          resources:
+            requests: { cpu: 25m, memory: 96Mi }
+            limits: { cpu: 250m, memory: 256Mi }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 4000 }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: 4000 }
+            initialDelaySeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+# ClusterIP seulement : accès par « kubectl port-forward », jamais par l'IP publique.
+apiVersion: v1
+kind: Service
+metadata:
+  name: dashboard
+  namespace: progressive-dashboard
+spec:
+  selector: { app: dashboard }
+  ports:
+    - port: 80
+      targetPort: 4000
